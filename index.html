@@ -162,7 +162,7 @@ for (int i=1; i<=n; i++) {
         x = x * j;
     System.out.print(x);
 }`,'3n²+5n+3|3n²+3n+1|1.5n²+6.5n+3|3 log₂ n+5n+3','n log n|n|n²|1'],
-['גבול פנימי משתנה • סמנו ב־k את מספר הסבבים של הלולאה הפנימית בכל הפעלה. בטאו את הזמן בעזרת n ו־k, ואת הסיבוכיות בעזרת n בלבד.',`int x = 1;
+['גבול פנימי משתנה • לצורך אומדן זמן הריצה השתמשו ב־log₂ n סבבים של הלולאה הפנימית בכל הפעלה.',`int x = 1;
 int m;
 for (int i=1; i<=n; i++) {
     m = n;
@@ -171,7 +171,7 @@ for (int i=1; i<=n; i++) {
         m = m / 2;
     }
     System.out.print(x);
-}`,'2nk+6n+3|4n²+6n+3|4k+6n+3|4nk+6n+3','n log n|n²|log n|n']
+}`,'2n²+6n+3|4n²+6n+3|4 log n+6n+3|4n log n+6n+3|4n log n+3','n log n|n²|log n|n']
 ],
 ['10n','n²','2ⁿ','n²+n','n³','n log n+n','2ⁿ+n log n','n log n+10 log n'],
 ['n²+3','50 log n−300','0.5n−4','n³+100n²−10','(log n)/1000','n³+n²/100','n²/1000+5000n','6n³−500n','50n+n³','1000 log n+7'],
@@ -189,7 +189,7 @@ function stats_(rows){
 function grade_(rows,q){
  const s=q.s,a=q.a,k=keys[s]
  if(rows.some(r=>r.id===q.id))return null
- if(!Number.isInteger(s)||s!==stats_(rows).s||!k||!Array.isArray(a)||a.length!==k.length||!a.every(x=>Number.isInteger(x)&&x>=1&&x<=(s<3?4:s===5?2:k.length))||(s===3||s===4)&&new Set(a).size!==a.length||!/^id[0-9]+$/.test(q.id))throw Error('יש לרענן ולבדוק את ההגשה')
+ if(!Number.isInteger(s)||s!==stats_(rows).s||!k||!Array.isArray(a)||a.length!==k.length||!a.every((x,j)=>Number.isInteger(x)&&x>=1&&x<=(s<3?bank[s][j>>1][2+j%2].split("|").length:s===5?2:k.length))||(s===3||s===4)&&new Set(a).size!==a.length||!/^id[0-9]+$/.test(q.id))throw Error('יש לרענן ולבדוק את ההגשה')
  const bits=k.map((x,i)=>+(x===a[i]))
  return {id:q.id,s,p:100*bits.reduce((x,y)=>x+y,0)/k.length,bits}
 }
@@ -197,7 +197,7 @@ function record_(s,p,a,d){
  let key=keys[s],start=s<3?p*2:s===5?p:0,len=s<3?2:s===5?1:key.length
  if(!Number.isInteger(p)||p<0||start+len>key.length||(s===3||s===4)&&p!==0||a.length!==key.length)throw Error('invalid')
  let v=a.slice(start,start+len)
- if(!v.every(x=>Number.isInteger(x)&&x>=1&&x<=(s<3?4:s===5?2:len))||len>2&&new Set(v).size!==len)throw Error('invalid')
+ if(!v.every((x,j)=>Number.isInteger(x)&&x>=1&&x<=(s<3?bank[s][p][2+j].split("|").length:s===5?2:len))||len>2&&new Set(v).size!==len)throw Error('invalid')
  d=d||{a:Array(key.length).fill(0),loot:[]}
  if(!d.loot.includes(p)){d.a.splice(start,len,...v);d.loot.push(p)}
  return {a:d.a,loot:d.loot,k:key.slice(start,start+len)}
@@ -476,7 +476,7 @@ const why=[
 'הלולאה הפנימית עולה 3n+2 בכל אחד מ־n הסבבים. מוסיפים חמש פעולות בכל סבב חיצוני וארבע פעולות קבועות.',
 'מאה סבבים פנימיים עולים 302 פעולות כולל האתחול והבדיקה האחרונה. עם הבדיקה החיצונית, העדכון וההדפסה מתקבלות 305 פעולות לסבב ועוד שלוש קבועות.',
 'בכל הפעלה הלולאה הפנימית רצה i פעמים, כלומר לכל היותר n פעמים. בחישוב החסם מציבים n במקום i ומקבלים n² סבבים בעלות שלוש פעולות כל אחד. מוסיפים 5n+3 לניהול הלולאות, לאתחול ולהדפסות ומקבלים 3n²+5n+3. בפועל מספר הסבבים הפנימיים הוא n(n+1)/2 וגם הסיבוכיות בפועל ריבועית.',
-'בכל סבב חיצוני מבצעים k סבבים בני ארבע פעולות ועוד שש פעולות. הגבול נחצה שוב ושוב בזמן שהמונה עולה. מספר הסבבים הוא מסדר גודל לוגריתמי, ולכן כופלים את הלוגריתם ב־n.'],
+'בכל סבב פנימי מבצעים ארבע פעולות. מאחר ש־m נחצה ו־j גדל, מספר הסבבים הפנימיים הוא מסדר גודל לוגריתמי. לפי האומדן שבשאלה מקבלים 4n log n+6n+3, כולל שש פעולות לכל סבב חיצוני ושלוש פעולות קבועות.'],
 'מתחילים בפונקציה הליניארית. בין שתי הפונקציות עם n log n התוספת 10 log n קטנה מ־n עבור קלט גדול מספיק. אחריהן באות הפונקציות הריבועיות, החזקה השלישית ולבסוף הפונקציות המעריכיות.',
 'בכל קבוצה משווים תחילה את מקדם האיבר המוביל. לכן n²/1000 מקדים את n² גם כשמוסיפים לו 5000n. כשמקדם החזקה השלישית זהה, משווים את התוספות לפי סדר הגדילה שלהן.',
 ['פונקציה אחת ריבועית והשנייה ליניארית. המקדם 50 אינו משנה את סדר הגודל.','חלוקה במאה משאירה את הפונקציה ליניארית. הפונקציה השנייה לוגריתמית.','בשני הביטויים החזקה הגבוהה ביותר היא שתיים.','בשני הביטויים האיבר המוביל הוא ממעלה שלישית.','בביטוי הראשון המעלה היא שתיים ובשני שלוש.','בשני הביטויים האיבר המוביל ליניארי כי הלוגריתם גדל לאט יותר מ־n.','היחס בין הפונקציות הוא גורם לוגריתמי שגדל ללא גבול.']]
@@ -653,7 +653,7 @@ function render(){
  let html=''
  if(s<3){
  let [hint,src,t,o]=b[page]
- html=`<details><summary>כללי ספירת הפעולות</summary>כל אתחול, השמה, עדכון, הדפסה, החזרה ובדיקת תנאי נחשבים לפעולה אחת, כולל הבדיקה האחרונה שנכשלת. אלא אם נאמר אחרת בשאלה, אין לספור הכרזה ללא אתחול או פעולות חשבון בנפרד. מניחים n חיובי וללא גלישה.</details><h3>${hint}</h3><div class="grid"><div class="tile"><pre>${src.replaceAll('<','&lt;')}</pre></div><div>${[t,o].map((a,j)=>`<div class="panel">${j?'מהי סיבוכיות זמן הריצה בסימון המצומצם?':s===2&&page===4?'מהו החסם העליון לפי ההנחה שבשאלה?':'מהי פונקציית זמן הריצה?'}<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">${a.split('|').map((v,i)=>`<button class="${choose(page*2+j,i+1)}" onclick="answer(${page*2+j},${i+1})">${choose(page*2+j,i+1)?'✓ ':''}<bdi>${j?'O('+v+')':v}</bdi></button>`).join('')}</div></div>`).join('')}</div></div>`
+ html=`<details><summary>כללי ספירת הפעולות</summary>כל אתחול, השמה, עדכון, הדפסה, החזרה ובדיקת תנאי נחשבים לפעולה אחת, כולל הבדיקה האחרונה שנכשלת. אלא אם נאמר אחרת בשאלה, אין לספור הכרזה ללא אתחול או פעולות חשבון בנפרד. מניחים n חיובי וללא גלישה.</details><h3>${hint}</h3><div class="grid"><div class="tile"><pre>${src.replaceAll('<','&lt;')}</pre></div><div>${[t,o].map((a,j)=>`<div class="panel">${j?'מהי סיבוכיות זמן הריצה בסימון המצומצם?':s===2&&page===4?'מהו החסם העליון לפי ההנחה שבשאלה?':s===2&&page===5?'מהו אומדן זמן הריצה?':'מהי פונקציית זמן הריצה?'}<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">${a.split('|').map((v,i)=>`<button class="${choose(page*2+j,i+1)}" onclick="answer(${page*2+j},${i+1})">${choose(page*2+j,i+1)?'✓ ':''}<bdi>${j?'O('+v+')':v}</bdi></button>`).join('')}</div></div>`).join('')}</div></div>`
  }else if(s<5){
  let card=i=>`<button onclick="rank(${i})"><span class="chip">${i}</span><bdi>${b[i-1]}</bdi></button>`
  html=`<p>לחצו על הפונקציות מהיעילה ביותר לפחות יעילה עבור n גדול מספיק. השוו את הפונקציות המלאות. כל הלוגריתמים בבסיס 2.</p><div class="rack">${order.filter(i=>!ans.includes(i)).map(card).join('')}</div><small>הרצף שלכם משמאל לימין • לחצו על פריט להסרה</small><div class="rack panel">${ans.map(card).join('')}</div><button onclick="if(!closing&&!pending){ans=[];render()}">איפוס רצף</button>`

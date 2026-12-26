@@ -210,10 +210,10 @@ let state,code,hero='AXEL',s=0,page=0,ans=[],order=[],pending=null,busy=false,vi
 const $=id=>document.getElementById(id),fmt=n=>n==null?'—':+n.toFixed(2),choose=(i,v)=>ans[i]===v?'sel':''
 function show(html,bg=s){
  document.body.style.setProperty('--bg','url('+pics[bg]+')')
- $('app').innerHTML='<header><strong>ZERO LAG</strong><small dir="rtl">'+(local?'תרגול מקומי • ללא דיווח למורה':'כיתה • שמירה בגיליון')+'</small>'+(state?'<span dir="rtl">'+hero+' · שיקום העיר '+state.s+'/6</span>':'NEXUS 2187')+'</header>'+html+'<div id="err" role="alert" class="error"></div>'
+ $('app').innerHTML='<header><strong>ZERO LAG</strong><small dir="rtl">'+(local?'שמירה מקומית • מסירת דוח ידנית':'כיתה • שמירה בגיליון')+'</small>'+(state?'<span dir="rtl">'+hero+' · שיקום העיר '+state.s+'/6</span>':'NEXUS 2187')+'</header>'+html+'<div id="err" role="alert" class="error"></div>'
 }
 function login(){
- show(`<section class="login"><small>NEXUS / 2187</small><h1>ZERO LAG</h1><p>שישה עולמות · 25 יהלומי מידע · עיר אחת שצריך להציל</p><div class="row">${['AXEL','NOVA'].map((v,i)=>`<button onclick="pick('${v}')" id="${v}" class="${i?'':'sel'}"><div class="hero ${i?'nova':''}" style="background-image:url(${pics[7]})"></div>${v}</button>`).join('')}</div><label>${local?'כינוי לשמירה במכשיר הזה':'קוד אישי מהמורה'}<input id="pin" maxlength="36" autocomplete="off" onkeydown="if(event.key==='Enter') start()"></label><button class="go wide" onclick="start()">התחלה או המשך ←</button><small>לכל שאלה יש ניסיון אחד. כל מענה מלא מעניק יהלום, גם במקרה של טעות.</small></section>`,6)
+ show(`<section class="login"><small>NEXUS / 2187</small><h1>ZERO LAG</h1><p>שישה עולמות · 25 יהלומי מידע · עיר אחת שצריך להציל</p><div class="row">${['AXEL','NOVA'].map((v,i)=>`<button onclick="pick('${v}')" id="${v}" class="${i?'':'sel'}"><div class="hero ${i?'nova':''}" style="background-image:url(${pics[7]})"></div>${v}</button>`).join('')}</div><label>${local?'קוד אישי מהמורה או כינוי לתרגול':'קוד אישי מהמורה'}<input id="pin" maxlength="36" autocomplete="off" onkeydown="if(event.key==='Enter') start()"></label><button class="go wide" onclick="start()">התחלה או המשך ←</button><small>לכל שאלה יש ניסיון אחד. כל מענה מלא מעניק יהלום, גם במקרה של טעות.</small></section>`,6)
 }
 function pick(v){hero=v;for(let a of ['AXEL','NOVA'])$(a).className=a===v?'sel':''}
 function start(){code=$('pin').value.trim();if(code)send(null)}
@@ -226,8 +226,8 @@ function send(q){
 function summary(){return titles.map((v,i)=>`<div class="row panel"><span>${i+1} · ${v}</span><small>${state.history[i].map(fmt).join(' / ')||'טרם הוגש'} · ממוצע ${fmt(state.avg[i])}</small></div>`).join('')}
 function hub(){
  view='hub';s=state.s
- if(s===6)return show('<section><small>ZERO LAG • 25 / 25 ◆</small><h1>העיר חזרה לפעולה!</h1><p>BYTE משדר שוב. הרכבות נעות, הרובוטים עובדים והליבה יציבה.</p><h2>ציון משוקלל '+fmt(state.total)+'</h2>'+summary()+'<button onclick="login()">מסך הפתיחה</button></section>',5)
-if(s)return show('<section><small>'+zones[s]+' • 0'+(s+1)+' / 06</small><h1>'+titles[s]+'</h1><p>'+story[s]+'</p><p>'+missions[s].length+' משימות · '+(multi()?'שאלת דירוג אחת ויהלום אחד':counts[s]+' יהלומי מידע')+'</p><button class="go" onclick="mapStart()">כניסה לעולם ←</button><details><summary>ציוני התחנות</summary>'+summary()+'</details></section>',s)
+ if(s===6)return show('<section><small>ZERO LAG • 25 / 25 ◆</small><h1>העיר חזרה לפעולה!</h1><p>BYTE משדר שוב. הרכבות נעות, הרובוטים עובדים והליבה יציבה.</p><h2>ציון משוקלל '+fmt(state.total)+'</h2>'+summary()+reportButton()+'<button onclick="login()">מסך הפתיחה</button></section>',5)
+if(s)return show('<section>'+reportButton()+'<small>'+zones[s]+' • 0'+(s+1)+' / 06</small><h1>'+titles[s]+'</h1><p>'+story[s]+'</p><p>'+missions[s].length+' משימות · '+(multi()?'שאלת דירוג אחת ויהלום אחד':counts[s]+' יהלומי מידע')+'</p><button class="go" onclick="mapStart()">כניסה לעולם ←</button><details><summary>ציוני התחנות</summary>'+summary()+'</details></section>',s)
  show('<section><small>ALPHA / 01</small><h1>מפקדת ALPHA</h1><p>שנת 2187. אלגוריתמים איטיים מעמיסים על NEXUS, המערכת שמנהלת את העיר. מפקדת ALPHA, שמסתתרת בחממה על הגג, נותקה מהרשת.</p><p>BYTE משדר לכם הודעה אחרונה ״מצאו את סוללת הגיבוי. נצטרך לשחזר חמישה מקטעי קוד כדי להחזיר את המפקדה לפעולה.״</p><p>לחצו על חפץ כדי לגשת אליו ולבדוק אותו, או נועו בחיצים ולחצו E. כל משימה חושפת קוד לניתוח. כל מענה מלא משבץ יהלום מידע במפתח. כשהמפתח יתמלא, הוא יפתח את הפורטל.</p><button class="go" onclick="mapStart()">כניסה לחממה ←</button></section>',0)
 }
 const levels=[
@@ -333,7 +333,20 @@ else if(chosen.push(j)===board.length)return solve()
 }
 drawBoard()
 }
-function result(){view='result';show('<section><small>'+zones[s]+' / 0'+(s+1)+'</small><h1>'+titles[s]+' · החיבור שוחזר</h1><h2>ציון התחנה '+fmt(state.avg[s])+'</h2><p>יהלומים שנאספו במסע עד כה · '+counts.slice(0,s+1).reduce((a,b)=>a+b,0)+' / 25</p><button class="go" onclick="hub()">'+(state.s===6?'סיכום המסע':'המשך אל '+titles[state.s])+'</button></section>',s)}
+function reportButton(){
+return local&&state.s&&/^ZL-[A-F0-9]{12}$/i.test(code)?'<div class="panel"><button class="go" onclick="copyReport()">העתקת דוח למורה</button><p id="msg">הדוח כולל את כל התחנות שסיימתם. מסרו אותו למורה בערוץ פרטי בלבד.</p><textarea readonly hidden id="out" dir="ltr" style="width:100%"></textarea></div>':''
+}
+async function copyReport(){
+const msg=$('msg'),out=$('out'),parts=['ZL1',code.toUpperCase()]
+for(let j=0;j<state.s;j++){
+let row=JSON.parse(localStorage.getItem('lockNexus7:'+code+':'+j)||'null')
+if(!row||row.loot.length!==counts[j]){msg.textContent='חסרים נתוני תחנה במכשיר הזה';return}
+parts.push(row.a.join('.'))
+}
+out.value=parts.join('|')
+try{await navigator.clipboard.writeText(out.value);msg.textContent='הדוח הועתק. הדביקו אותו בהגשה פרטית למורה.'}catch{out.hidden=false;out.select();msg.textContent='העתיקו את השורה ומסרו אותה למורה בפרטיות.'}
+}
+function result(){view='result';show('<section><small>'+zones[s]+' / 0'+(s+1)+'</small><h1>'+titles[s]+' · החיבור שוחזר</h1><h2>ציון התחנה '+fmt(state.avg[s])+'</h2><p>יהלומים שנאספו במסע עד כה · '+counts.slice(0,s+1).reduce((a,b)=>a+b,0)+' / 25</p>'+reportButton()+'<button class="go" onclick="hub()">'+(state.s===6?'סיכום המסע':'המשך אל '+titles[state.s])+'</button></section>',s)}
 
 let asking=false,lastGem=0,target=-1,pollen=[],pulseId=0,sequence=[],picked=[],readyPad=false
 const alphaTasks=['הסוללה נעלמה','ויסות עומס המעבד','חידוש הקשר עם NEXUS','שחזור הזיכרון','קירור השרתים','המפקדה חזרה לרשת']

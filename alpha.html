@@ -80,7 +80,7 @@ const bank=[
         if (arr[i] == k) return i;
     return -1;
 }`,'3n+3|3n+4|4n+4|3n+5','n|1|n²|n³'],
-['שני מערכים באורך n • כל הערכים בשניהם זהים',`public static void sharedNums(int[] arr1, int[] arr2) {
+['שני מערכים באורך n • כל הערכים בשניהם זהים • בשאלה זו ספרו גם את ההכרזה על counter כפעולה אחת',`public static void sharedNums(int[] arr1, int[] arr2) {
     int counter;
     for (int i=0; i<arr1.length; i++) {
         counter = 0;
@@ -90,7 +90,7 @@ const bank=[
             System.out.println(arr1[i]+" appears "
                 +counter+" times");
     }
-}`,'3n²+7n+3|9n²+2n+3|4n²+7n+2|4n²+5n+5','1|n²|n⁴|n'],
+}`,'3n²+7n+3|9n²+2n+3|4n²+7n+3|4n²+5n+5','1|n²|n⁴|n'],
 ['חישוב מכפלה',`int x = 1;
 for (int i=1; i<=10; i++)
     x = x * i;
@@ -398,7 +398,7 @@ const why=[
 ['המערך ממוין ולכן הערך הקטן נמצא בתא הראשון. מתבצעת החזרה אחת בכל אורך מערך.',
 'יש שלושה אתחולים, בדיקה אחרונה והחזרה. בכל אחד מ־n הסבבים יש בדיקה, חיבור לסכום ועדכון המונה.',
 'כשהערך חסר נבדקים כל התאים. בכל סבב יש בדיקת לולאה, השוואה ועדכון. מוסיפים שני אתחולים, בדיקה אחרונה והחזרה.',
-'כל זוג איברים מתאים ולכן בכל אחד מ־n² הסבבים מבצעים בדיקת לולאה, השוואה ושני עדכונים. לכל סבב חיצוני מתווספות שבע פעולות, ועוד שתיים לכל התהליך.',
+'כל זוג איברים מתאים ולכן בכל אחד מ־n² הסבבים מבצעים בדיקת לולאה, השוואה ושני עדכונים. לכל סבב חיצוני מתווספות שבע פעולות, ועוד שלוש פעולות קבועות שהן ההכרזה על counter, אתחול i והבדיקה האחרונה של הלולאה החיצונית. בסך הכול 4n²+7n+3 פעולות.',
 'הלולאה רצה תמיד עשר פעמים. שלוש פעולות בכל סבב ועוד שני אתחולים, בדיקה אחרונה והדפסה נותנים 34 פעולות.'],
 ['הלולאה רצה n פעמים. בכל סבב יש בדיקה, עדכון וכפל עם השמה. מוסיפים שני אתחולים, בדיקה אחרונה והדפסה.',
 'גם בספירה לאחור יש n סבבים. ההדפסה בתוך הלולאה מוסיפה פעולה רביעית בכל סבב. שני אתחולים, בדיקה אחרונה והדפסה נוספת נותנים ארבע פעולות קבועות.',
@@ -573,7 +573,7 @@ function render(){
  let html=''
  if(s<3){
  let [hint,src,t,o]=b[page]
- html=`<details><summary>כללי ספירת הפעולות</summary>כל אתחול, השמה, עדכון, הדפסה, החזרה ובדיקת תנאי נחשבים לפעולה אחת, כולל הבדיקה האחרונה שנכשלת. אין לספור הכרזה ללא אתחול או פעולות חשבון בנפרד. מניחים n חיובי וללא גלישה.</details><h3>${hint}</h3><div class="grid"><div class="tile"><pre>${src.replaceAll('<','&lt;')}</pre></div><div>${[t,o].map((a,j)=>`<div class="panel">${j?'מהי סיבוכיות זמן הריצה בסימון המצומצם?':'מהי פונקציית זמן הריצה?'}<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">${a.split('|').map((v,i)=>`<button class="${choose(page*2+j,i+1)}" onclick="answer(${page*2+j},${i+1})">${choose(page*2+j,i+1)?'✓ ':''}<bdi>${j?'O('+v+')':v}</bdi></button>`).join('')}</div></div>`).join('')}</div></div>`
+ html=`<details><summary>כללי ספירת הפעולות</summary>כל אתחול, השמה, עדכון, הדפסה, החזרה ובדיקת תנאי נחשבים לפעולה אחת, כולל הבדיקה האחרונה שנכשלת. אלא אם נאמר אחרת בשאלה, אין לספור הכרזה ללא אתחול או פעולות חשבון בנפרד. מניחים n חיובי וללא גלישה.</details><h3>${hint}</h3><div class="grid"><div class="tile"><pre>${src.replaceAll('<','&lt;')}</pre></div><div>${[t,o].map((a,j)=>`<div class="panel">${j?'מהי סיבוכיות זמן הריצה בסימון המצומצם?':'מהי פונקציית זמן הריצה?'}<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">${a.split('|').map((v,i)=>`<button class="${choose(page*2+j,i+1)}" onclick="answer(${page*2+j},${i+1})">${choose(page*2+j,i+1)?'✓ ':''}<bdi>${j?'O('+v+')':v}</bdi></button>`).join('')}</div></div>`).join('')}</div></div>`
  }else if(s<5){
  let card=i=>`<button onclick="rank(${i})"><span class="chip">${i}</span><bdi>${b[i-1]}</bdi></button>`
  html=`<p>לחצו על הפונקציות מהיעילה ביותר לפחות יעילה עבור n גדול מספיק. השוו את הפונקציות המלאות. כל הלוגריתמים בבסיס 2.</p><div class="rack">${order.filter(i=>!ans.includes(i)).map(card).join('')}</div><small>הרצף שלכם משמאל לימין • לחצו על פריט להסרה</small><div class="rack panel">${ans.map(card).join('')}</div><button onclick="if(!closing&&!pending){ans=[];render()}">איפוס רצף</button>`

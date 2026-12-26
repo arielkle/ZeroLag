@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZERO LAG • NEXUS 6</title>
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZERO LAG • ALPHA 2187</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#050e20;color:#effaff;font:17px/1.5 Arial}body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#050d1b33,#050d1bdd),var(--bg) center/cover;z-index:-1}
 main{max-width:1140px;margin:auto;padding:3vh 3vw}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{direction:ltr;padding:12px 19px;background:#061326ee;border-bottom:2px solid #32dbe7;border-radius:15px;margin-bottom:20px}strong{font:italic 1000 25px Arial;letter-spacing:1px}strong:before{content:'/// ';color:#ffcf40}small,summary{color:#74edf7}section{background:#081528f5;border:1px solid #476386;padding:clamp(14px,3vw,32px);border-radius:20px;box-shadow:0 22px 60px #0006}h1,h2,p{margin:6px 0 16px}h1{font-size:clamp(28px,4vw,52px)}button,input{font:inherit;color:white;background:#122b47;border:1px solid #466580;border-radius:10px;padding:11px 16px;cursor:pointer;margin:4px 0}input{width:100%;direction:ltr}button:hover,button:focus-visible,.sel{border-color:#53efff;background:#12526a;box-shadow:0 0 12px #26d9ee30}.go{background:#ffcf40;color:#101831;font-weight:bold;border:0}.go:hover,.go:focus{background:#ffe799}button:disabled{opacity:.42;cursor:default}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.login{max-width:430px;margin-top:10vh}.tile{min-width:0}pre,bdi{direction:ltr;unicode-bidi:isolate}pre{overflow:auto;text-align:left;background:#020c1c;border-left:3px solid cyan;border-radius:10px;color:#a7f4ff;padding:16px;font:15px/1.6 monospace}bdi{display:inline-block;font:18px Georgia;color:#fff}summary{cursor:pointer}details{margin:12px 0}.route{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.route button{flex:1;padding:8px}.done{color:#5dfbc6}.map{position:relative;direction:ltr;aspect-ratio:2;background:linear-gradient(#031023a8,#06102ebd),var(--bg) center/cover;border:1px solid #55799d;border-radius:12px;overflow:hidden;touch-action:none}.map svg{width:100%;height:100%;position:absolute;inset:0}.node,#bot{position:absolute;transform:translate(-50%,-50%)}.node{padding:5px 10px;font-size:14px;direction:rtl;margin:0}#bot{width:36px;height:34px;background:white;border:4px solid var(--hero);border-radius:45%;box-shadow:0 0 20px cyan;pointer-events:none;display:grid;place-items:center}#bot:after{content:'••';background:#021422;color:cyan;border-radius:40%;line-height:18px;padding:0 4px}.muted{color:#a2bdd6;font-size:15px}.error{color:#ffcf40}.wide{width:100%}.rack button{margin:4px}.rack{direction:ltr;min-height:64px}.panel{padding:12px;border-radius:12px;background:#020e22;margin:10px 0}.chip{display:inline-block;width:23px;color:#70e5ff;font-weight:bold}.hero{height:155px;width:125px;background-size:530%;background-position:36% 33%;border-radius:10px}.nova{background-position:66% 33%} @media(max-width:730px){.grid{grid-template-columns:1fr}.map{aspect-ratio:1.2}.node{font-size:12px;padding:4px}main{padding:10px}.login{margin-top:0}pre{font-size:12px}}
@@ -213,7 +213,7 @@ function show(html,bg=s){
  $('app').innerHTML='<header><strong>ZERO LAG</strong><small dir="rtl">'+(local?'תרגול מקומי • ללא דיווח למורה':'כיתה • שמירה בגיליון')+'</small>'+(state?'<span dir="rtl">'+hero+' · שיקום העיר '+state.s+'/6</span>':'NEXUS 2187')+'</header>'+html+'<div id="err" role="alert" class="error"></div>'
 }
 function login(){
- show(`<section class="login"><small>ALPHA / 01</small><h1>חממת השחקים</h1><p>תחנת ניסיון • חמש משימות להצלת הזרע האחרון בעיר.</p><div class="row">${['AXEL','NOVA'].map((v,i)=>`<button onclick="pick('${v}')" id="${v}" class="${i?'':'sel'}"><div class="hero ${i?'nova':''}" style="background-image:url(${pics[7]})"></div>${v}</button>`).join('')}</div><label>${local?'כינוי לשמירה במכשיר הזה':'קוד אישי מהמורה'}<input id="pin" maxlength="36" autocomplete="off" onkeydown="if(event.key==='Enter') start()"></label><button class="go wide" onclick="start()">התחלה או המשך ←</button><small>לכל שאלה יש ניסיון אחד. כל מענה מלא מעניק יהלום, גם במקרה של טעות.</small></section>`,6)
+ show(`<section class="login"><small>ALPHA / 01</small><h1>מפקדת ALPHA</h1><p>המירוץ נגד הזמן • החזירו את מפקדת השליטה לרשת.</p><div class="row">${['AXEL','NOVA'].map((v,i)=>`<button onclick="pick('${v}')" id="${v}" class="${i?'':'sel'}"><div class="hero ${i?'nova':''}" style="background-image:url(${pics[7]})"></div>${v}</button>`).join('')}</div><label>${local?'כינוי לשמירה במכשיר הזה':'קוד אישי מהמורה'}<input id="pin" maxlength="36" autocomplete="off" onkeydown="if(event.key==='Enter') start()"></label><button class="go wide" onclick="start()">התחלה או המשך ←</button><small>לכל שאלה יש ניסיון אחד. כל מענה מלא מעניק יהלום, גם במקרה של טעות.</small></section>`,6)
 }
 function pick(v){hero=v;for(let a of ['AXEL','NOVA'])$(a).className=a===v?'sel':''}
 function start(){code=$('pin').value.trim();if(code)send(null)}
@@ -227,7 +227,7 @@ function summary(){return titles.map((v,i)=>`<div class="row panel"><span>${i+1}
 function hub(){
  view='hub';s=state.s
  if(s){result();return}
- show('<section><small>ALPHA / 01</small><h1>חממת השחקים</h1><p>מערכת ההשקיה קרסה. רק זרע אחד נשאר בעיר, והרחפן ששמר עליו הפסיק לשדר. החזירו את החשמל, אתרו את הרחפן והצילו את הזרע.</p><p>לחצו על חפץ כדי לגשת אליו ולבדוק אותו, או נועו בחיצים ולחצו E. כל משימה פותחת שאלת קוד. כל תשובה מלאה מזכה ביהלום.</p><button class="go" onclick="mapStart()">כניסה לחממה ←</button></section>',0)
+ show('<section><small>ALPHA / 01</small><h1>מפקדת ALPHA</h1><p>שנת 2187. אלגוריתמים איטיים מעמיסים על NEXUS, המערכת שמנהלת את העיר. מפקדת ALPHA, שמסתתרת בחממה על הגג, נותקה מהרשת.</p><p>BYTE משדר לכם הודעה אחרונה ״מצאו את סוללת הגיבוי. נצטרך לשחזר חמישה מקטעי קוד כדי להחזיר את המפקדה לפעולה.״</p><p>לחצו על חפץ כדי לגשת אליו ולבדוק אותו, או נועו בחיצים ולחצו E. כל משימה חושפת קוד לניתוח. כל מענה מלא מזכה ביהלום מידע.</p><button class="go" onclick="mapStart()">כניסה לחממה ←</button></section>',0)
 }
 const levels=[
 ['#37e7ff','חפשו רמז במחשב, קחו כרטיס ופתחו את השער.',['מחשב','ארונית','קורא כרטיסים','מסוף'],[[310,235],[1140,730],[1320,225],[790,185]]],
@@ -272,13 +272,13 @@ const colors=['#27eeff','#ff55ae','#ffcf36','#56ffa5','#b188ff','#ff713d','#70ab
 const props=[[225,235,0,122],[650,795,1,120],[1130,390,2,126],[240,585,3,174],[690,215,4,194],[1290,760,5,145],[740,530,6,193],[1340,130,7,215],[410,780,8,116],[945,190,8,125],[460,425,8,112]]
 const spots=[ [2,3,4,5,6].map(i=>props[i].slice(0,2)) ], gate=props[7].slice(0,2),clearRoom=()=>loot.length===5
 let asking=false,lastGem=0,target=-1,pollen=[],pulseId=0,sequence=[],picked=[],readyPad=false
-const tasks=['הסוללה נעלמה','מחזירים את הזרם','קריאת מצוקה','חילוץ הרחפן','הזרע האחרון','החממה ניצלה']
-const clues=['חפשו ארגז עם סמל ברק ופתחו אותו','הביאו את הסוללה למשאבה עם הגלגל האדום','אתרו את צלחת הלוויין וכוונו אותה','מצאו את הרחפן הצהוב ותקנו את הזיכרון שלו','אספו אבקה מכל שלושת השיחים הפורחים','עברו דרך שער האור']
-const itemNames=['ארגז שמש','ארגז ירח','ארגז ברק','משאבה','צלחת לוויין','רחפן','תא הנביטה','שער','שיח פורח','שיח פורח','שיח פורח']
+const tasks=['הסוללה נעלמה','ויסות עומס המעבד','חידוש הקשר עם NEXUS','שחזור הזיכרון','קירור השרתים','המפקדה חזרה לרשת']
+const clues=['חפשו ארגז עם סמל ברק ופתחו אותו','הביאו את הסוללה למשאבה עם הגלגל האדום','אתרו את צלחת הלוויין וכוונו אותה','מצאו את הרחפן הצהוב ותקנו את הזיכרון שלו','הפעילו שלושה חיישני קירור המוסתרים בשיחים הפורחים','עברו דרך שער האור']
+const itemNames=['ארגז שמש','ארגז ירח','ארגז ברק','משאבה','צלחת לוויין','רחפן','תא הקירור','שער','שיח פורח','שיח פורח','שיח פורח']
 function goal(){let n=loot.length;return n===4?([8,9,10].find(i=>!pollen.includes(i))??6):[2,3,4,5,6,7][n]}
 function refresh(){
  let n=loot.length
- $('task').innerHTML='<strong>'+tasks[n]+'</strong><div>'+(n===4?(pollen.length===3?'הכניסו את האבקה לתא הנביטה שבמרכז':clues[n]+' · '+pollen.length+'/3'):clues[n])+'</div>'
+ $('task').innerHTML='<strong>'+tasks[n]+'</strong><div>'+(n===4?(pollen.length===3?'חברו את הצנרת בתא הקירור שבמרכז':clues[n]+' · '+pollen.length+'/3'):clues[n])+'</div>'
  $('meter').innerHTML='<div dir="ltr">'+colors.slice(0,5).map((col,i)=>'<span style="color:'+(i<n?col:'#526878')+'">'+(i<n?'◆':'◇')+'</span>').join(' ')+'</div>'+n+' / 5 יהלומים'
 }
 function goTo(i){if(overlay)return;target=i;trail=path(...props[i]);route=[]}
@@ -295,20 +295,20 @@ function explore(i){
  let n=loot.length
  if(i===7){if(clearRoom()){saveWorld();view='saving';show('<section>סיכום המשימה…</section>');submitQuiz()}else say('השער דורש חמישה יהלומים. כרגע יש לכם '+n);return}
  if(n===4&&i>=8){
- if(pollen.includes(i))return say('כבר אספתם אבקה מהשיח הזה')
- pollen.push(i);saveWorld();tone(7);refresh();route=[];say(pollen.length===3?'האבקה מוכנה! חזרו לתא הנביטה':'נאספה אבקה • '+pollen.length+' מתוך 3');return}
- if(i!==goal())return say(n===0&&i<2?'מצאתם '+(i?'פנס לילה':'מפת שמש')+'. חפשו את סימן הברק.':i>=8?'את האבקה נאסוף אחרי תיקון הרחפן':i<goal()&&i<6?'כבר בדקנו כאן. '+clues[n]:itemNames[i]+' • '+clues[n])
- if(!n){miniGame('מצאתם את הסוללה!','<div class="battery">ϟ</div><p>המשאבה כבתה ומכלי המים מתרוקנים. קחו את הסוללה ופענחו את קוד ההפעלה.</p><button class="go" onclick="solve()">לקחת את הסוללה</button>');return}
+ if(pollen.includes(i))return say('החיישן הזה כבר פועל')
+ pollen.push(i);saveWorld();tone(7);refresh();route=[];say(pollen.length===3?'כל החיישנים פועלים! חזרו לתא הקירור':'חיישן הופעל • '+pollen.length+' מתוך 3');return}
+ if(i!==goal())return say(n===0&&i<2?'מצאתם '+(i?'פנס לילה':'מפת שמש')+'. חפשו את סימן הברק.':i>=8?'את החיישנים נפעיל אחרי תיקון הרחפן':i<goal()&&i<6?'כבר בדקנו כאן. '+clues[n]:itemNames[i]+' • '+clues[n])
+ if(!n){miniGame('מצאתם את הסוללה!','<div class="battery">ϟ</div><p>מחשב המפקדה כבוי. חברו את הסוללה ונתחו את הקוד שמאתר את העומס הנמוך ביותר.</p><button class="go" onclick="solve()">חיבור הסוללה</button>');return}
  if(n===1){
- miniGame('ייצוב לחץ המים','<p>עצרו את המחוג באזור הירוק פעמיים כדי להחזיר את המים לחממה.</p><div class="dial"><div id="safe"></div><i id="needle"></i></div><button class="go" onclick="stopDial()">עצירת המחוג</button>')
+ miniGame('ויסות עומס המעבד','<p>עצרו את המחוג באזור הירוק פעמיים כדי לייצב את המעבד.</p><div class="dial"><div id="safe"></div><i id="needle"></i></div><button class="go" onclick="stopDial()">עצירת המחוג</button>')
  hits=0;let id=++pulseId;function tick(t){if(!overlay||id!==pulseId||!$('needle'))return;needle=50+48*Math.sin(t/520);$('needle').style.left=needle+'%';requestAnimationFrame(tick)}requestAnimationFrame(tick);return}
  if(n===2){
- miniGame('איתור אות המצוקה','<p>הזיזו את החוגה עד שהאות יגיע לעוצמה מלאה. כך נאתר את הרחפן.</p><div dir="ltr"><input aria-label="תדר" type="range" min="0" max="100" value="10" oninput="tune(+this.value)"><meter id="power" min="0" max="100"></meter></div><button class="go" id="locksignal" disabled onclick="solve()">נעילת התדר</button>')
+ miniGame('חיבור מחדש ל־NEXUS','<p>הזיזו את החוגה עד שהאות יגיע לעוצמה מלאה. דרך הרשת נאתר את רחפן הגיבוי.</p><div dir="ltr"><input aria-label="תדר" type="range" min="0" max="100" value="10" oninput="tune(+this.value)"><meter id="power" min="0" max="100"></meter></div><button class="go" id="locksignal" disabled onclick="solve()">נעילת התדר</button>')
  frequency=55+Math.floor(Math.random()*36);tune(10);return}
  if(n===3){
  sequence=[0,1,2,3].map(()=>Math.floor(Math.random()*4))
- miniGame('אתחול זיכרון הרחפן','<p>זכרו את ארבע ההבהובים. בסיום לחצו על הלחצנים באותו סדר.</p><div dir="ltr">'+[0,1,2,3].map(j=>'<button class="pad" style="--p:'+colors[j]+'" id="pad'+j+'" onclick="tapPad('+j+')">'+(j+1)+'</button>').join('')+'</div><button onclick="flashPads()">הצגה חוזרת</button>');flashPads();return}
- miniGame('הנבטה אחרונה','<p>אספתם את כל האבקה. חברו את שלושת צינורות המים לקו אופקי בלחיצה על כל מקטע.</p><div dir="ltr">'+[0,1,2].map(j=>'<button class="pipe" id="pipe'+j+'" onclick="rotatePipe('+j+')">┃</button>').join('')+'</div>');pipes=[1,2,3];drawPipes()
+ miniGame('שחזור זיכרון המערכת','<p>הרחפן שמר עותק גיבוי. זכרו את ארבעת ההבהובים. בסיום לחצו על הלחצנים באותו סדר.</p><div dir="ltr">'+[0,1,2,3].map(j=>'<button class="pad" style="--p:'+colors[j]+'" id="pad'+j+'" onclick="tapPad('+j+')">'+(j+1)+'</button>').join('')+'</div><button onclick="flashPads()">הצגה חוזרת</button>');flashPads();return}
+ miniGame('שיקום מערכת הקירור','<p>השרתים מתחממים. חברו את שלושת צינורות המים לקו אופקי בלחיצה על כל מקטע.</p><div dir="ltr">'+[0,1,2].map(j=>'<button class="pipe" id="pipe'+j+'" onclick="rotatePipe('+j+')">┃</button>').join('')+'</div>');pipes=[1,2,3];drawPipes()
 }
 let hits,needle=0,frequency,pipes
 function stopDial(){let left=hits?18:60;if(needle<left||needle>left+22){$('signal').textContent='מחוץ לטווח. נסו שוב כשהמחוג בירוק.';return}
@@ -325,15 +325,20 @@ let closing=false
 function portal(open,finish){
  const p=$('popup'),card=p.firstElementChild
  if(!card?.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish?.();return}
- const rect=card.getBoundingClientRect(),[u,v]=spots[s][page]||[x,y]
- const dx=(150+u*.96-camX)*scale-rect.left-rect.width/2,dy=(345+v*.49-74-camY)*scale-rect.top-rect.height/2
- const small={transform:'translate('+dx+'px,'+dy+'px) scale(.045) rotate(-8deg)',opacity:0,filter:'brightness(3)'}
- const big={transform:'translate(0,0) scale(1) rotate(0)',opacity:1,filter:'brightness(1)'}
- const frames=open?[small,{...big,transform:'scale(1.025)',offset:.79},big]:[big,{...big,transform:'scale(.94)',offset:.28},small]
- const duration=open?470:390
- p.animate([{opacity:open?0:1},{opacity:open?1:0}],{duration})
- let anim=card.animate(frames,{duration,easing:open?'cubic-bezier(.16,.7,.27,1)':'cubic-bezier(.45,0,.8,.5)',fill:'forwards'})
- if(finish)anim.finished.then(finish,finish)
+ const r=card.getBoundingClientRect(),center=(Math.max(0,r.top)+Math.min(innerHeight,r.bottom))/2
+ const top=Math.max(0,center-r.top-1.5),bottom=Math.max(0,r.bottom-center-1.5)
+ const stripe=document.createElement('div')
+ stripe.setAttribute('aria-hidden','true')
+ stripe.style.cssText='pointer-events:none;position:fixed;z-index:2;height:3px;border-radius:8px;left:'+r.left+'px;top:'+(center-1.5)+'px;width:'+r.width+'px;background:#fff;box-shadow:0 0 6px #fff,0 0 16px 4px '+colors[page]
+ p.appendChild(stripe)
+ const timing={duration:open?810:660,direction:open?'normal':'reverse',fill:'both'}
+ const slit='inset('+top+'px 0px '+bottom+'px 0px round 2px)'
+ card.inert=true
+ const mask=card.animate([{clipPath:slit,opacity:0},{offset:.31,clipPath:slit,opacity:0},{offset:.35,clipPath:slit,opacity:1,easing:'cubic-bezier(.52,0,.16,1)'},{clipPath:'inset(0px 0px 0px 0px round 18px)',opacity:1}],timing)
+ stripe.animate([{transform:'scaleX(0)',opacity:0,easing:'ease-out'},{offset:.28,transform:'scaleX(1)',opacity:1},{offset:.37,transform:'scaleX(1)',opacity:1},{offset:.53,transform:'scaleX(1)',opacity:0},{opacity:0}],timing)
+ const fade=p.animate([{opacity:0},{opacity:1,offset:.25},{opacity:1}],timing)
+ function end(){stripe.remove();card.inert=false;mask.cancel();fade.cancel();finish?.()}
+ mask.finished.then(end,end)
 }
 function ask(i){vx=vy=pace=walk=0;page=i;asking=overlay=true;down={};trail=route=[];order=bank[s].map((_,k)=>k+1).sort(()=>Math.random()-.5);render();$('popup').scrollTop=0;portal(true)}
 function complete(){
@@ -525,9 +530,9 @@ function render(){
  html=`<p>לחצו על הפונקציות מהיעילה ביותר לפחות יעילה עבור n גדול מספיק. השוו את הפונקציות המלאות. כל הלוגריתמים בבסיס 2.</p><div class="rack">${order.filter(i=>!ans.includes(i)).map(card).join('')}</div><small>הרצף שלכם משמאל לימין • לחצו על פריט להסרה</small><div class="rack panel">${ans.map(card).join('')}</div><button onclick="if(!closing&&!pending){ans=[];render()}">איפוס רצף</button>`
  }else html='<p>האם לשתי הפונקציות שבשאלה אותו סדר גודל? </p>'+b.slice(page,page+1).map((p,i)=>`<div class="panel row"><small>${page+1}</small><bdi>${p[0]}</bdi><bdi>${p[1]}</bdi><div>${['כן','לא'].map((a,j)=>`<button class="${choose(page,j+1)}" onclick="answer(${page},${j+1})">${choose(page,j+1)?'✓ ':''}${a}</button>`).join(' ')}</div></div>`).join('')
  let done=s<3?ans[page*2]&&ans[page*2+1]:s===5?ans[page]:ans.length===n
- let p=$('popup');p.hidden=false;p.innerHTML='<section class="quest" role="dialog" style="--gem:'+colors[page]+'"><div class="row"><h2>◆ יהלום '+(page+1)+' מתוך '+spots[s].length+'</h2><small>'+titles[s]+'</small></div>'+html+'<div class="row"><small>הגשה אחת בלבד · גם טעות מזכה ביהלום</small><button class="go" onclick="complete()" '+(done?'':'disabled')+'>הגשה סופית ◆</button></div></section>'
+ let p=$('popup');p.hidden=false;p.innerHTML='<section class="quest" role="dialog" style="--gem:'+colors[page]+'"><div class="row"><h2>◆ מקטע קוד '+(page+1)+' מתוך '+spots[s].length+'</h2><small>'+tasks[page]+'</small></div>'+html+'<div class="row"><small>הגשה אחת בלבד · גם טעות מזכה ביהלום</small><button class="go" onclick="complete()" '+(done?'':'disabled')+'>הגשה סופית ◆</button></div></section>'
 }
 function submitQuiz(){if(!pending)pending={s,a:ans.slice(),id:'id'+Date.now()+Math.floor(Math.random()*1e6)};send(pending)}
-function result(){view='result';show('<section><small>ALPHA / 01　◆ ◆ ◆ ◆ ◆</small><h1>החממה חזרה לחיים!</h1><p>הרחפן חזר לשדר והזרע האחרון נבט. אספתם את כל חמשת היהלומים.</p><h2>ציון התחנה '+fmt(state.avg[0])+'</h2><button onclick="login()">חזרה למסך הפתיחה</button></section>',0)}
+function result(){view='result';show('<section><small>ALPHA / 01　◆ ◆ ◆ ◆ ◆</small><h1>מפקדת ALPHA חזרה לרשת!</h1><p>הרחפן חזר לשדר וקירור השרתים נבט. אספתם את כל חמשת היהלומים.</p><h2>ציון התחנה '+fmt(state.avg[0])+'</h2><button onclick="login()">חזרה למסך הפתיחה</button></section>',0)}
 login()
 </script></html>

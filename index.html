@@ -211,8 +211,74 @@ function show(html,bg=s){
  document.body.style.setProperty('--bg','url('+pics[bg]+')')
  $('app').innerHTML='<header><strong>ZERO LAG</strong><small dir="rtl">'+(local?'שמירה מקומית • מסירת דוח ידנית':'כיתה • שמירה בגיליון')+'</small>'+(state?'<span dir="rtl">'+hero+' · שיקום העיר '+state.s+'/6</span>':'NEXUS 2187')+'</header>'+html+'<div id="err" role="alert" class="error"></div>'
 }
-function login(){
- show(`<section class="login"><small>NEXUS / 2187</small><h1>ZERO LAG</h1><p>שישה עולמות · 25 יהלומי מידע · עיר אחת שצריך להציל</p><div class="row">${['AXEL','NOVA'].map((v,i)=>`<button onclick="pick('${v}')" id="${v}" class="${i?'':'sel'}"><div class="hero ${i?'nova':''}" style="background-image:url(${pics[7]})"></div>${v}</button>`).join('')}</div><label>${local?'קוד אישי מהמורה או כינוי לתרגול':'קוד אישי מהמורה'}<input id="pin" maxlength="36" autocomplete="off" onkeydown="if(event.key==='Enter') start()"></label><button class="go wide" onclick="start()">התחלה או המשך ←</button><small>לכל שאלה יש ניסיון אחד. כל מענה מלא מעניק יהלום, גם במקרה של טעות.</small></section>`,6)
+const saveUI='<div style="margin:14px 0"><button class="wide" onclick="exportRun(this)">↓ שמירת משחק לקובץ אישי</button><small role="status" style="display:block">להמשך במחשב אחר שמרו את הקובץ במקום נגיש והביאו את אותו קוד או כינוי.</small></div>'
+const lockKey=(id,i)=>'lockNexus7:'+id+':'+i, posKey=(id,i)=>'zone7:0:'+id+':'+i
+async function ownerTag(id){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ZeroLag-save1:'+id)))).join('-')}
+function snapshot(id){
+ const read=k=>JSON.parse(localStorage.getItem(k)||'null')
+ const stage=(read('NexusSeven:'+id)||[]).length
+ const progress=counts.map((_,i)=>read(lockKey(id,i))).map(r=>r?{a:r.a,n:r.loot.length}:null)
+ const p=stage<6?read(posKey(id,stage)):null
+ return {format:'ZeroLag-1',hero,stage,progress,pos:p&&{x:p.x,y:p.y,pollen:p.pollen||[],phase:p.phase||0}}
+}
+function rebuild(f,id){
+ const check=b=>{if(!b)throw Error()}
+ check(f.format==='ZeroLag-1'&&['AXEL','NOVA'].includes(f.hero)&&Number.isInteger(f.stage)&&f.stage>=0&&f.stage<=6&&Array.isArray(f.progress)&&f.progress.length===6)
+ let changes=[],rows=[],previous=snapshot(id)
+ check(previous.stage<=f.stage)
+ for(let i=0;i<6;i++){
+  const item=f.progress[i],old=previous.progress[i]
+  if(!item){check(i>=f.stage&&!old);continue}
+  check(i<=f.stage&&Array.isArray(item.a)&&Number.isInteger(item.n)&&item.n>0&&item.n<=counts[i]&&(i===f.stage||item.n===counts[i]))
+  let d=null
+  for(let p=0;p<item.n;p++)d=record_(i,p,item.a,d)
+  check(JSON.stringify(d.a)===JSON.stringify(item.a))
+  check(!old||old.n<=item.n&&old.a.every((v,j)=>!v||v===d.a[j]))
+  changes.push([lockKey(id,i),d])
+  if(i<f.stage)rows.push(grade_(rows,{s:i,a:d.a,id:'id'+(i+1)}))
+ }
+ const p=f.pos,j=f.stage
+ if(p){
+ check(j<6&&Number.isFinite(p.x)&&p.x>=34&&p.x<=1466&&Number.isFinite(p.y)&&p.y>=45&&p.y<=920&&Array.isArray(p.pollen)&&p.pollen.length<=3&&new Set(p.pollen).size===p.pollen.length&&p.pollen.every(v=>[8,9,10].includes(v))&&Number.isInteger(p.phase)&&p.phase>=0&&p.phase<=3)
+ changes.push([posKey(id,j),{x:p.x,y:p.y,pollen:p.pollen,phase:p.phase}])
+ }
+ if(j===previous.stage&&previous.pos&&previous.progress[j]?.n===f.progress[j]?.n)check((p?.phase||0)>=previous.pos.phase&&previous.pos.pollen.every(v=>p?.pollen.includes(v)))
+ changes.push(['NexusSeven:'+id,rows])
+ return changes
+}
+async function exportRun(btn){
+ const msg=btn.nextElementSibling
+ try{
+ const f=snapshot(code);if(view==='map')f.pos={x,y,pollen,phase}
+ rebuild(f,code)
+ const name='ZeroLag-'+new Date().toISOString().slice(0,19).replaceAll(':','-')+'.json'
+ const handle=window.showSaveFilePicker?window.showSaveFilePicker({suggestedName:name,types:[{description:'ZeroLag',accept:{'application/json':['.json']}}]}):null
+ const tag=ownerTag(code)
+ const dest=await handle?.catch(e=>{if(e.name==="AbortError")throw e;return null})
+ const blob=new Blob([JSON.stringify({...f,owner:await tag})],{type:'application/json'})
+ if(dest){const stream=await dest.createWritable();await stream.write(blob);await stream.close();msg.textContent='המשחק נשמר בקובץ האישי.'}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);msg.textContent='בדקו את תיקיית ההורדות והעבירו את הקובץ למקום שתבחרו.'}
+ }catch(e){msg.textContent=e.name==='AbortError'?'השמירה בוטלה.':'לא ניתן לשמור. ודאו שיש מקום פנוי והרשאה לשמור קבצים.'}
+}
+async function importRun(input){
+ const file=input.files[0],id=$('pin').value.trim();input.value=''
+ if(!file)return
+ if(!id){$('err').textContent='הזינו את הקוד או הכינוי שבו שיחקתם ובחרו שוב בקובץ.';return}
+ try{
+ if(file.size>32000)throw Error()
+ const f=JSON.parse(await file.text())
+ if(f.owner!==await ownerTag(id)){$('err').textContent='הקובץ אינו מתאים לקוד או לכינוי שהוזן.';return}
+ const changes=rebuild(f,id)
+ if(!confirm('לטעון את השמירה עם '+f.stage+' תחנות שהושלמו? מיקום הדמות במכשיר יתעדכן.'))return
+ const backup=changes.map(([k])=>[k,localStorage.getItem(k)])
+ try{for(const [k,v] of changes)localStorage.setItem(k,JSON.stringify(v))}
+ catch(e){for(const [k,v] of backup)v===null?localStorage.removeItem(k):localStorage.setItem(k,v);throw e}
+ code=id;hero=f.hero;state=stats_(changes.at(-1)[1]);hub();if(f.pos&&s<6)mapStart()
+ }catch{$('err').textContent='הקובץ פגום, ישן או מתנגש עם התקדמות קיימת. בחרו את השמירה העדכנית.'}
+}
+
+function login(){view="login";state=null;
+ show(`<section class="login"><small>NEXUS / 2187</small><h1>ZERO LAG</h1><p>שישה עולמות · 25 יהלומי מידע · עיר אחת שצריך להציל</p><div class="row">${['AXEL','NOVA'].map((v,i)=>`<button onclick="pick('${v}')" id="${v}" class="${i?'':'sel'}"><div class="hero ${i?'nova':''}" style="background-image:url(${pics[7]})"></div>${v}</button>`).join('')}</div><label>${local?'קוד אישי מהמורה או כינוי לתרגול':'קוד אישי מהמורה'}<input id="pin" maxlength="36" autocomplete="off" onkeydown="if(event.key==='Enter') start()"></label><button class="go wide" onclick="start()">התחלה או המשך במכשיר זה ←</button><button class="wide" onclick="$('restoreFile').click()">↑ טעינת משחק מקובץ אישי</button><input hidden style="display:none" type="file" accept=".json,application/json" id="restoreFile" onchange="importRun(this)"><small>לכל שאלה יש ניסיון אחד. כל מענה מלא מעניק יהלום, גם במקרה של טעות.</small></section>`,6)
 }
 function pick(v){hero=v;for(let a of ['AXEL','NOVA'])$(a).className=a===v?'sel':''}
 function start(){code=$('pin').value.trim();if(code)send(null)}
@@ -225,9 +291,9 @@ function send(q){
 function summary(){return titles.map((v,i)=>`<div class="row panel"><span>${i+1} · ${v}</span><small>${state.history[i].map(fmt).join(' / ')||'טרם הוגש'} · ממוצע ${fmt(state.avg[i])}</small></div>`).join('')}
 function hub(){
  view='hub';s=state.s
- if(s===6)return show('<section><small>ZERO LAG • 25 / 25 ◆</small><h1>העיר חזרה לפעולה!</h1><p>BYTE משדר שוב. הרכבות נעות, הרובוטים עובדים והליבה יציבה.</p><h2>ציון משוקלל '+fmt(state.total)+'</h2>'+summary()+reportButton()+'<button onclick="login()">מסך הפתיחה</button></section>',5)
-if(s)return show('<section>'+reportButton()+'<small>'+zones[s]+' • 0'+(s+1)+' / 06</small><h1>'+titles[s]+'</h1><p>'+story[s]+'</p><p>'+missions[s].length+' משימות · '+(multi()?'שאלת דירוג אחת ויהלום אחד':counts[s]+' יהלומי מידע')+'</p><button class="go" onclick="mapStart()">כניסה לעולם ←</button><details><summary>ציוני התחנות</summary>'+summary()+'</details></section>',s)
- show('<section><small>ALPHA / 01</small><h1>מפקדת ALPHA</h1><p>שנת 2187. אלגוריתמים איטיים מעמיסים על NEXUS, המערכת שמנהלת את העיר. מפקדת ALPHA, שמסתתרת בחממה על הגג, נותקה מהרשת.</p><p>BYTE משדר לכם הודעה אחרונה ״מצאו את סוללת הגיבוי. נצטרך לשחזר חמישה מקטעי קוד כדי להחזיר את המפקדה לפעולה.״</p><p>לחצו על חפץ כדי לגשת אליו ולבדוק אותו, או נועו בחיצים ולחצו E. כל משימה חושפת קוד לניתוח. כל מענה מלא משבץ יהלום מידע במפתח. כשהמפתח יתמלא, הוא יפתח את הפורטל.</p><button class="go" onclick="mapStart()">כניסה לחממה ←</button></section>',0)
+ if(s===6)return show('<section><small>ZERO LAG • 25 / 25 ◆</small><h1>העיר חזרה לפעולה!</h1><p>BYTE משדר שוב. הרכבות נעות, הרובוטים עובדים והליבה יציבה.</p><h2>ציון משוקלל '+fmt(state.total)+'</h2>'+summary()+reportButton()+saveUI+'<button onclick="login()">מסך הפתיחה</button></section>',5)
+if(s)return show('<section>'+reportButton()+saveUI+'<small>'+zones[s]+' • 0'+(s+1)+' / 06</small><h1>'+titles[s]+'</h1><p>'+story[s]+'</p><p>'+missions[s].length+' משימות · '+(multi()?'שאלת דירוג אחת ויהלום אחד':counts[s]+' יהלומי מידע')+'</p><button class="go" onclick="mapStart()">כניסה לעולם ←</button><details><summary>ציוני התחנות</summary>'+summary()+'</details></section>',s)
+ show('<section><small>ALPHA / 01</small><h1>מפקדת ALPHA</h1><p>שנת 2187. אלגוריתמים איטיים מעמיסים על NEXUS, המערכת שמנהלת את העיר. מפקדת ALPHA, שמסתתרת בחממה על הגג, נותקה מהרשת.</p><p>BYTE משדר לכם הודעה אחרונה ״מצאו את סוללת הגיבוי. נצטרך לשחזר חמישה מקטעי קוד כדי להחזיר את המפקדה לפעולה.״</p><p>לחצו על חפץ כדי לגשת אליו ולבדוק אותו, או נועו בחיצים ולחצו E. כל משימה חושפת קוד לניתוח. כל מענה מלא משבץ יהלום מידע במפתח. כשהמפתח יתמלא, הוא יפתח את הפורטל.</p><button class="go" onclick="mapStart()">כניסה לחממה ←</button>'+saveUI+'</section>',0)
 }
 const levels=[
 ['#37e7ff','חפשו רמז במחשב, קחו כרטיס ופתחו את השער.',['מחשב','ארונית','קורא כרטיסים','מסוף'],[[310,235],[1140,730],[1320,225],[790,185]]],
@@ -345,7 +411,7 @@ parts.push(row.a.join('.'))
 out.value=parts.join('|')
 try{await navigator.clipboard.writeText(out.value);msg.textContent='הדוח הועתק. הדביקו אותו בהגשה פרטית למורה.'}catch{out.hidden=false;out.select();msg.textContent='העתיקו את השורה ומסרו אותה למורה בפרטיות.'}
 }
-function result(){view='result';show('<section><small>'+zones[s]+' / 0'+(s+1)+'</small><h1>'+titles[s]+' · החיבור שוחזר</h1><h2>ציון התחנה '+fmt(state.avg[s])+'</h2><p>יהלומים שנאספו במסע עד כה · '+counts.slice(0,s+1).reduce((a,b)=>a+b,0)+' / 25</p>'+reportButton()+'<button class="go" onclick="hub()">'+(state.s===6?'סיכום המסע':'המשך אל '+titles[state.s])+'</button></section>',s)}
+function result(){view='result';show('<section><small>'+zones[s]+' / 0'+(s+1)+'</small><h1>'+titles[s]+' · החיבור שוחזר</h1><h2>ציון התחנה '+fmt(state.avg[s])+'</h2><p>יהלומים שנאספו במסע עד כה · '+counts.slice(0,s+1).reduce((a,b)=>a+b,0)+' / 25</p>'+reportButton()+saveUI+'<button class="go" onclick="hub()">'+(state.s===6?'סיכום המסע':'המשך אל '+titles[state.s])+'</button></section>',s)}
 
 let asking=false,lastGem=0,target=-1,pollen=[],pulseId=0,sequence=[],picked=[],readyPad=false
 const alphaTasks=['הסוללה נעלמה','ויסות עומס המעבד','חידוש הקשר עם NEXUS','שחזור הזיכרון','קירור השרתים','המפקדה חזרה לרשת']
@@ -552,7 +618,7 @@ function closePop(){
  }
  hidePop()}
 function hidePop(){pulseId++;overlay=false;$('popup').hidden=true;sessionPuzzle++;if(waitingGem!==null){let gem=waitingGem;waitingGem=null;receive(gem)}}
-function menu(){if(overlay)return;saveWorld();pop('<h2>מסע היהלומים</h2><p>תנועה בחיצים, במקשי WASD או בלחיצה. לחצו על חפצים כדי לחקור אותם ולהפעיל משימות. כל מענה מלא מעניק יהלום. כשהפורטל נפתח, גשו אליו לשמירת הציון.</p><button onclick="closePop();hub()">ללוח המשימות</button>')}
+function menu(){if(overlay)return;saveWorld();pop('<h2>מסע היהלומים</h2><p>תנועה בחיצים, במקשי WASD או בלחיצה. לחצו על חפצים כדי לחקור אותם ולהפעיל משימות. כל מענה מלא מעניק יהלום. כשהפורטל נפתח, גשו אליו לשמירת הציון.</p><button onclick="closePop();hub()">ללוח המשימות</button>'+saveUI)}
 onkeydown=e=>{if(view!=='map')return;if(asking||closing||focusGate||flying)return;if(e.code==='Escape'){overlay?closePop():menu();return}if(overlay)return;if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault();down[e.code]=true;if(e.repeat)return;if(e.code==='KeyE')use();if(e.code==='KeyH')guide();if(e.code==='Space'&&!jump)jump=.55;if(e.code==='KeyI'||e.code==='KeyM')menu()}
 onkeyup=e=>delete down[e.code];onblur=()=>down={}
 let sessionPuzzle=0
